@@ -1,6 +1,5 @@
 'use server';
 
-import { runFlow } from '@genkit-ai/next/server';
 import { artPromptGenerator } from '@/ai/flows/art-prompt';
 import { z } from 'zod';
 
@@ -13,7 +12,7 @@ export async function generatePrompt(theme: string) {
       return { error: validatedTheme.error.issues[0].message };
     }
 
-    const prompt = await runFlow(artPromptGenerator, { theme: validatedTheme.data });
+    const prompt = await artPromptGenerator({ theme: validatedTheme.data });
     return { prompt };
   } catch (e) {
     console.error(e);
