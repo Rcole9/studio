@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form';
-import { RefreshCw, Wand2 } from 'lucide-react';
+import { Palette, RefreshCw, Wand2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 const formSchema = z.object({
@@ -64,7 +64,8 @@ export default function ArtPromptClient() {
   return (
     <main className="flex min-h-screen w-full flex-col items-center justify-center bg-background p-4 sm:p-6 md:p-8">
       <div className="w-full max-w-2xl text-center">
-        <h1 className="text-4xl font-bold tracking-tight text-primary sm:text-5xl md:text-6xl font-headline">
+        <h1 className="flex items-center justify-center gap-4 text-4xl font-bold tracking-tight text-primary font-headline sm:text-5xl md:text-6xl">
+          <Palette className="h-10 w-10 sm:h-12 sm:w-12 md:h-14 md:w-14" />
           ArtfulPrompt
         </h1>
         <p className="mt-4 text-lg text-foreground/80">
@@ -97,7 +98,7 @@ export default function ArtPromptClient() {
 
       {(isLoading || prompt) && (
         <div className="mt-10 w-full max-w-2xl">
-          <Card className="relative bg-card/50 border-primary/20 animate-in fade-in-50 duration-500">
+          <Card className="relative animate-in fade-in-50 duration-500 border-primary/20 bg-card/50">
             <CardHeader>
               <CardTitle className="flex items-center justify-between text-primary">
                 <span>Your Art Prompt</span>
@@ -108,14 +109,14 @@ export default function ArtPromptClient() {
                 )}
               </CardTitle>
             </CardHeader>
-            <CardContent className="min-h-[10rem] flex items-center justify-center p-6">
+            <CardContent className="flex min-h-[10rem] items-center justify-center p-6">
               {isLoading ? (
                 <div className="flex items-center space-x-2 text-foreground/80">
                   <RefreshCw className="h-5 w-5 animate-spin" />
                   <span>Generating...</span>
                 </div>
               ) : (
-                <p className="text-xl text-foreground text-center leading-relaxed">{prompt}</p>
+                <p className="text-center text-xl leading-relaxed text-foreground">{prompt}</p>
               )}
             </CardContent>
           </Card>

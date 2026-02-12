@@ -3,7 +3,11 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
 
-export const artPromptGenerator = ai.defineFlow(
+export async function generateArtPrompt(theme: string): Promise<string> {
+  return await artPromptFlow({ theme });
+}
+
+const artPromptFlow = ai.defineFlow(
   {
     name: 'artPromptGenerator',
     inputSchema: z.object({ theme: z.string() }),
